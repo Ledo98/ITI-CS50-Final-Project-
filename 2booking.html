@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيادة الدكتور محمد يسري الشرقاوي</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        margin: 20px; 
+        background-color: #a5cdf5;
+    }
+    .container { 
+        text-align: center; 
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        margin: 50px auto;
+    }
+    nav { 
+        margin: 20px ; 
+        padding: 10px;
+        background: #e9ecef;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    nav a { 
+        color: #010202; 
+        text-decoration: none; 
+        margin: 0 10px;
+        font-weight: bold;
+    }
+    form { 
+        display: flex;
+        flex-direction: column; 
+        margin: 20px auto; 
+        background: rgb(185, 219, 250);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label { 
+        margin-top: 15px; 
+        font-weight: bold; 
+        color: #495057;
+    }
+    input { 
+        margin-bottom: 15px; 
+        padding: 10px; 
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    input[type="submit"] { 
+        background: #28a745; 
+        color: white; 
+        border: none; 
+        cursor: pointer;
+        font-size: 18px;
+        padding: 12px;
+    }
+    input[type="submit"]:hover { 
+        background: #218838;
+    }
+    #confirmation { 
+        color: green; 
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>حجز موعد في العيادة</h1>
+            <p>📌أدخل بياناتك لحجز موعد مع دكتور محمد يسري الشرقاوي</p>
+        </header>
+        <nav style="text-align: center; margin-top: 20px;">
+            <a href="index.html">العودة إلى تسجيل الدخول</a>
+        </nav>
+            <hr>
+            <br>
+        
+        <form id="bookingForm">
+            <label for="name">اسمك:</label>
+            <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+            
+            <label for="phone">رقم الهاتف:</label>
+            <input type="tel" id="phone" name="phone" placeholder="أدخل رقم الهاتف" required>
+            
+            <label for="appointmentDate">تاريخ الموعد المرغوب:</label>
+            <input type="date" id="appointmentDate" name="appointmentDate" required>
+            
+            <label for="reason">سبب الحجز:</label>
+            <input type="text" id="reason" name="reason" placeholder="اكتب السبب باختصار لو وجد" >
+            
+            <input type="submit" value="حجز الموعد">
+        </form>
+        
+        <p id="confirmation"></p>
+    </div>
+    
+    <hr>
+    <ul>
+        <strong>معلومات عن العيادة:</strong>
+        <li>العنوان: شارع الخشب - كفر الزيات</li>
+        <li>الهاتف📞: <a href="tel:0123456789">0123456789</a></li>
+        <li>البريد الإلكتروني: <a href="mailto:elsharkawy@clinic.com">elsharkawy@clinic.com</a></li>
+    </ul>
+    
+    <footer>
+        <p style="text-align: center;">&copy; جميع الحقوق محفوظة لدى دكتور محمد يسري الشرقاوي 2025</p>
+    </footer>
+    
+<script>
+    let bookingSystem = {
+        bookings: [],
+        init: function() {
+            let savedbookings = localStorage.getItem('clinicBookings');
+            if (savedbookings) {
+                this.bookings = JSON.parse(savedbookings);
+            }
+        },
+            
+        addBooking: function(name, phone, appointmentDate, reason) {
+            let booking = {
+                name: name,
+                phone: phone,
+                appointmentDate: appointmentDate,
+                reason: reason
+            };
+            this.bookings.push(booking);
+            this.savebookings();
+            console.log("Booking added:", booking);
+        },
+            
+        savebookings: function() {
+            localStorage.setItem('clinicBookings', JSON.stringify(this.bookings));
+        }
+    };
+        
+    window.addEventListener('load', function() {
+        bookingSystem.init();
+    });
+        
+    let form = document.querySelector('#bookingForm');
+    let confirmation = document.querySelector('#confirmation');
+        
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+            
+        let name = document.querySelector('#name').value;
+        let phone = document.querySelector('#phone').value;
+        let appointmentDate = document.querySelector('#appointmentDate').value;
+        let reason = document.querySelector('#reason').value;
+
+        bookingSystem.addBooking(name, phone, appointmentDate, reason);
+
+        confirmation.textContent = 'تم حجز موعدك بنجاح وتم حفظه! سنتواصل معك قريباً.';
+        form.reset();
+    });
+
+</script>
+</body>
+</html>

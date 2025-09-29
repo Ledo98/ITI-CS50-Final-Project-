@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيادة الدكتور محمد يسري الشرقاوي</title>
+<style>
+    body {
+        font-family: Arial, sans-serif; 
+        margin: 20px; 
+        background-color: #a5cdf5;
+    }
+    .container { 
+        text-align: center; 
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    header h1 { 
+        color: #007bff; 
+        margin-bottom: 10px;
+    }
+    nav { 
+        margin: 20px ; 
+        padding: 10px;
+        background: #e9ecef;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    nav a { 
+        color: #010202; 
+        text-decoration: none; 
+        margin: 0 10px;
+        font-weight: bold;
+    }
+    form {
+        display: flex;
+        flex-direction: column; 
+        max-width: 500px; 
+        margin: 20px auto; 
+        background: rgb(185, 219, 250);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label { 
+        margin-top: 15px; 
+        font-weight: bold; 
+        color: #495057;
+    }
+    input, textarea { 
+        margin-bottom: 15px; 
+        padding: 10px; 
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    input[type="submit"] { 
+        background: #28a745; 
+        color: white; 
+        border: none; 
+        cursor: pointer;
+        font-size: 18px;
+        padding: 12px;
+    }
+    input[type="submit"]:hover { 
+        background: #218838;
+    }
+    table { 
+        width: 100%; 
+        margin-top: 20px;
+        background: rgb(255, 255, 255);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    thead { 
+        background-color: #47a0ff; 
+        color: rgb(252, 252, 252);
+    }
+    th, td { 
+        border: 1px solid #dee2e6; 
+        padding: 12px; 
+        text-align: center;
+    }
+    th { 
+        font-weight: bold; 
+        text-align: center;
+    }
+    footer { 
+        text-align: center; 
+        margin-top: 40px; 
+        padding: 20px;
+        color: #6c757d;
+    }
+    .section { 
+        margin: 30px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+    <header class="container">
+        <h1>دكتور محمد يسري الشرقاوي🧑🏻‍⚕️</h1>
+        <h2>أخصائي الجهاز الهضمي والكبد</h2>
+        <hr>
+        <img src="الجهاز الهضمي.jpg" alt="الجهاز الهضمي" width="300" height="200" 
+             style="border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">
+    </header>
+
+    <nav>
+        <a href="#registration"> تسجيل المرضى</a> 
+        <a href="#patients"> قائمة المرضى</a>
+        <a href="4search.html"> البحث عن المرضى</a>
+        <a href="index.html">خروج</a>
+        <a href="5bookinglist.html">عرض قائمة الحجوزات</a>
+    </nav>
+
+    <section id="registration" class="section">
+        <h2> 📝تسجيل بيانات المرضى الجدد</h2>
+         
+        <form id="patientForm">
+            <label for="name">اسم المريض:</label>
+            <input type="text" id="name" name="name" placeholder="أدخل اسم المريض كاملاً" required>
+            
+            <label for="age">السن:</label>
+            <input type="number" id="age" name="age" placeholder="أدخل السن" min="1" max="120" required>
+            
+            <label for="diagnosis">التشخيص الطبي:</label>
+            <textarea id="diagnosis" name="diagnosis" placeholder="اكتب التشخيص الطبي بالتفصيل" rows="3" required></textarea>
+            
+            <label for="treatment">خطة العلاج:</label>
+            <textarea id="treatment" name="treatment" placeholder="اكتب خطة العلاج والأدوية الموصوفة" rows="3" required></textarea>
+            
+            <label for="followUp">ميعاد إعادة الكشف:</label>
+            <input type="date" id="followUp" name="followUp" required>
+            
+            <input type="submit" value=" حفظ بيانات المريض">
+            
+            <p><em><small>ملاحظة: سيتم حفظ البيانات محليًا في المتصفح. </small></em></p>
+        </form>
+    </section>
+
+    <hr>
+
+    
+    <section id="patients" class="section">
+        <h2> 📑سجلات المرضى المسجلين في العيادة</h2>
+        <p><strong>📌المرضى المسجلون حالياً:</strong></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>الاسم</th>
+                    <th>السن</th>
+                    <th>التشخيص</th>
+                    <th>العلاج</th>
+                    <th>ميعاد الكشف</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable">
+                <tr>
+                    <td>
+                         لا توجد بيانات حالياً<br>
+                        <small>أضف مريضاً جديداً من الأعلى ليظهر هنا</small>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin: 20px; text-align: center;">
+            <p><strong>إجمالي المرضى: <span id="totalPatients">0</span> مريض</strong></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <footer>
+        <p>&copy;  جميع الحقوق محفوظه لدي دكتور محمد يسري الشرقاوي 2025</p>
+        <p><small>نظام تسجيل المرضى </small></p>
+    </footer>
+
+<script>
+    let clinic = {
+    patients: [],
+    patientCount: 0,
+    
+    init: function() {
+        let savedPatients = localStorage.getItem('clinicPatients');
+        if (savedPatients) {
+            this.patients = JSON.parse(savedPatients);
+            this.patientCount = this.patients.length;
+        }
+        this.updatePatientdisplay();
+    },
+    addPatient: function(name, age, diagnosis, treatment, followUp) {
+        let patient = {
+            name: name,
+            age: age,
+            diagnosis: diagnosis,
+            treatment: treatment,
+            followUp: followUp
+        };
+        
+        this.patients.push(patient);
+        this.patientCount = this.patients.length;
+        
+        
+        this.savePatients();
+        this.updatePatientdisplay();
+        
+        console.log("Patient added:", patient);
+    },
+    updatePatientdisplay: function() {
+        let tableBody = document.querySelector('#patientTable');
+        let html = '';
+        
+        if (this.patients.length === 0) {
+            html = "<tr><td dir='rtl' style='text-align: center; color: #6c757d;'>" +
+                   "لا توجد بيانات حالياً<br><small>أضف مريضاً جديداً من الأعلى ليظهر هنا</small>" +
+                   "</td></tr>";
+        }
+        else {
+            for (let i = 0; i < this.patients.length; i++) {
+                let patient = this.patients[i];
+                html += "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td>" + patient.name + "</td>" +
+                        "<td>" + patient.age + "</td>" +
+                        "<td>" + patient.diagnosis + "</td>" +
+                        "<td>" + patient.treatment + "</td>" +
+                        "<td>" + patient.followUp + "</td>" +
+                        "</tr>";
+            }
+        }
+        tableBody.innerHTML = html;
+
+        document.querySelector('#totalPatients').textContent = this.patientCount;
+    },
+    savePatients: function() {
+        localStorage.setItem('clinicPatients', JSON.stringify(this.patients));
+    }
+};
+
+let form = document.querySelector('#patientForm');
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    let name = document.querySelector('#name').value;
+    let age = document.querySelector('#age').value;
+    let diagnosis = document.querySelector('#diagnosis').value;
+    let treatment = document.querySelector('#treatment').value;
+    let followUp = document.querySelector('#followUp').value;
+
+    clinic.addPatient(name, age, diagnosis, treatment, followUp);
+     
+    form.reset();
+    
+    console.log("Form submitted successfully");
+});
+
+window.addEventListener('load', function() {
+    clinic.init();
+    console.log("Clinic system loaded"); 
+});
+
+</script>
+</body>
+</html>

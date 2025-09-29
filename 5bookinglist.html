@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيادة الدكتور محمد يسري الشرقاوي</title>
+<style>
+    body {
+        font-family: Arial, sans-serif; 
+        margin: 20px; 
+        background-color: #a5cdf5;
+    }
+    .container { 
+        text-align: center; 
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    nav { 
+        margin: 20px ; 
+        padding: 10px;
+        background: #e9ecef;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    nav a { 
+        color: #010202; 
+        text-decoration: none; 
+        margin: 0 10px;
+        font-weight: bold;
+    }
+    table { 
+        width: 100%; 
+        margin-top: 20px;
+        background: rgb(255, 255, 255);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    thead { 
+        background-color: #47a0ff; 
+        color: rgb(252, 252, 252);
+    }
+    th, td { 
+        border: 1px solid #dee2e6; 
+        padding: 12px; 
+        text-align: center;
+    }
+    th { 
+        font-weight: bold; 
+        text-align: center;
+    }
+    .section { 
+        margin: 30px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>قائمة الحجوزات</h1>
+            <p>📩الحجوزات المسجلة حالياً:</p>
+        </header>
+        <nav>
+            <a href="3main.html">الصفحة الرئيسية</a>
+            <a href ="4search.html">البحث عن المرضى</a>
+            <a href="index.html">خروج</a>
+            
+        </nav>
+    <hr>
+    </div>
+    
+    <section class="section">
+        <table>
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>الاسم</th>
+                    <th>رقم الهاتف</th>
+                    <th>تاريخ الموعد</th>
+                    <th>السبب</th>
+                </tr>
+            </thead>
+            <tbody id="bookingTable">
+            </tbody>
+        </table>
+        
+        <div style="margin: 20px; text-align: center;">
+            <p><strong>إجمالي الحجوزات: <span id="totalBookings">0</span></strong></p>
+        </div>
+    </section>
+    
+    <footer>
+        <p style="text-align: center;">&copy; جميع الحقوق محفوظة لدى دكتور محمد يسري الشرقاوي 2025</p>
+    </footer>
+    
+<script>
+    let bookingSystem = {
+        bookings: [],
+        init: function() {
+            let savedBookings = localStorage.getItem('clinicBookings');
+            if (savedBookings) {
+                this.bookings = JSON.parse(savedBookings);
+            }
+            this.updateBookingDisplay();
+        },
+            
+        updateBookingDisplay: function() {
+            let tableBody = document.querySelector('#bookingTable');
+            let html = '';
+                
+            if (this.bookings.length === 0) {
+                html = "<tr><td dir='rtl' style='text-align: center; color: #6c757d;'>" +
+                        "لا توجد حجوزات حالياً<br><small>أضف حجزاً جديداً من صفحة الحجز</small>" +
+                        "</td></tr>";
+            } 
+            else {
+            for (let i = 0; i < this.bookings.length; i++) {
+                let booking = this.bookings[i];
+                html += "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td>" + booking.name + "</td>" +
+                        "<td>" + booking.phone + "</td>" +
+                        "<td>" + booking.appointmentDate + "</td>" +
+                        "<td>" + booking.reason + "</td>" +
+                        "</tr>";
+                    }
+                }
+            tableBody.innerHTML = html;
+                
+            document.querySelector('#totalBookings').textContent = this.bookings.length;
+        }
+    };
+        
+    window.addEventListener('load', function() {
+        bookingSystem.init();
+    });
+
+</script>
+</body>
+</html>

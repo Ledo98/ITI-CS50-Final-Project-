@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيادة الدكتور محمد يسري الشرقاوي</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        margin: 20px; 
+        background-color: #a5cdf5;
+    }
+    .container { 
+        text-align: center; 
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    header h1 { 
+        color: #007bff; 
+        margin-bottom: 10px;
+    }
+    nav { 
+        margin: 20px ; 
+        padding: 10px;
+        background: #e9ecef;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    nav a { 
+        color: #010202; 
+        text-decoration: none; 
+        margin: 0 10px;
+        font-weight: bold;
+    }
+    form { 
+        display: flex;
+        flex-direction: column; 
+        max-width: 500px; 
+        margin: 20px auto; 
+        background: rgb(185, 219, 250);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label { 
+        margin-top: 15px; 
+        font-weight: bold; 
+        color: #495057;
+    }
+    input { 
+        margin-bottom: 15px; 
+        padding: 10px; 
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    input[type="submit"] { 
+        background: #28a745; 
+        color: white; 
+        border: none; 
+        cursor: pointer;
+        font-size: 18px;
+        padding: 12px;
+    }
+    input[type="submit"]:hover { 
+        background: #218838;
+    }
+    table { 
+        width: 100%; 
+        margin-top: 20px;
+        background: rgb(255, 255, 255);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    thead { 
+        background-color: #47a0ff; 
+        color: rgb(252, 252, 252);
+    }
+    th, td { 
+        border: 1px solid #dee2e6; 
+        padding: 12px; 
+        text-align: center;
+    }
+    th { 
+        font-weight: bold; 
+        text-align: center;
+    }
+    footer { 
+        text-align: center; 
+        margin-top: 40px; 
+         padding: 20px;
+        color: #6c757d;
+    }
+    .section { 
+        margin: 30px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+    <header class="container">
+        <h1>دكتور محمد يسري الشرقاوي🧑🏻‍⚕️</h1>
+        <h2>أخصائي الجهاز الهضمي والكبد</h2>
+        <hr>
+        <img src="الجهاز الهضمي.jpg" alt="الجهاز الهضمي" width="300" height="200" 
+             style="border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">
+    </header>
+
+    <nav>
+        <a href="3main.html">الصفحة الرئيسية</a>
+        <a href="index.html">خروج</a>
+        <a href ="5bookinglist.html">عرض قائمة الحجوزات</a>
+    </nav>
+
+    <section class="section">
+        <h2> 🔎البحث عن المرضى</h2>
+        <p><strong>أدخل اسم المريض أو جزء منه للبحث:</strong></p>
+        
+        <form id="searchForm">
+            <label for="searchQuery">البحث:</label>
+            <input type="text" id="searchQuery" name="searchQuery" placeholder="أدخل اسم المريض أو التشخيص" required>
+            
+            <input type="submit" value="بحث">
+        </form>
+    </section>
+
+    <hr>
+
+    <section class="section">
+        <h2> 📜نتائج البحث</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>الاسم</th>
+                    <th>السن</th>
+                    <th>التشخيص</th>
+                    <th>العلاج</th>
+                    <th>ميعاد الكشف</th>
+                </tr>
+            </thead>
+            <tbody id="searchResults">
+                <tr>
+                    <td>
+                         لا توجد نتائج حالياً<br>
+                        <small>ابحث عن مريض ليظهر هنا</small>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin: 20px; text-align: center;">
+            <p><strong>إجمالي النتائج: <span id="totalResults">0</span></strong></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <footer>
+        <p>&copy;  جميع الحقوق محفوظه لدي دكتور محمد يسري الشرقاوي 2025</p>
+        <p><small>نظام تسجيل المرضى </small></p>
+    </footer>
+
+<script>
+    let clinic = {
+        patients: [],
+        init: function() {
+            this.loadPatients();
+        },
+        searchPatients: function(query) {
+            query = query.toLowerCase();
+            return this.patients.filter(patient => 
+                patient.name.toLowerCase().includes(query) || 
+                patient.diagnosis.toLowerCase().includes(query)
+            );
+        },
+            
+        displaySearchResults: function(results) {
+            let tableBody = document.querySelector('#searchResults');
+            tableBody.innerHTML = '';
+                
+            if (results.length === 0) {
+                let emptyRow = document.createElement('tr');
+                emptyRow.innerHTML =
+                    "<td dir='rtl' style='text-align: center; color: #6c757d;'>" +
+                    "  لا توجد نتائج حالياً<br><small>ابحث عن مريض ليظهر هنا</small>" +
+                    "</td>";
+                tableBody.appendChild(emptyRow);
+            } 
+            else {
+                for (let i = 0; i < results.length; i++) {
+                    let patient = results[i];
+                    let row = document.createElement('tr');
+                    row.innerHTML =
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td>" + patient.name + "</td>" +
+                        "<td>" + patient.age + "</td>" +
+                        "<td>" + patient.diagnosis + "</td>" +
+                        "<td>" + patient.treatment + "</td>" +
+                        "<td>" + patient.followUp + "</td>";
+                    tableBody.appendChild(row);
+                }
+            }
+            document.querySelector('#totalResults').textContent = results.length;
+        },
+            
+        loadPatients: function() {
+            let savedPatients = localStorage.getItem('clinicPatients');
+            if (savedPatients) {
+                this.patients = JSON.parse(savedPatients);
+            }
+        }
+    };
+        
+    let form = document.querySelector('#searchForm');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); 
+            
+        let query = document.querySelector('#searchQuery').value;
+            
+        let results = clinic.searchPatients(query);
+        clinic.displaySearchResults(results);
+            
+        console.log("Search performed with query:", query);
+    });
+        
+    window.addEventListener('load', function() {
+        clinic.init();
+        console.log("Search system loaded"); 
+    });
+
+</script>
+</body>
+</html>
